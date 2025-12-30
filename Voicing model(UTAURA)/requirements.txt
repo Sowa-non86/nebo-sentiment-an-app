@@ -1,0 +1,7 @@
+customtkinter>=5.2.0
+pygame>=2.5.0
+Pillow>=10.0.0
+bytez>=0.1.0
+edge-tts>=6.1.10
+elevenlabs>=1.0.0
+vaderSentiment>=3.3.2
