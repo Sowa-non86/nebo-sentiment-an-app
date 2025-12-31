@@ -165,20 +165,17 @@ const DashboardPage = () => {
           transition={{ duration: 0.8 }}
           className="flex-shrink-0 px-6"
         >
-          <div className="max-w-md mx-auto h-64 rounded-3xl backdrop-blur-xl bg-white/5 border border-white/10 flex items-center justify-center relative overflow-hidden shadow-2xl">
+          <div className="max-w-4xl mx-auto h-72 md:h-80 rounded-3xl backdrop-blur-xl bg-white/10 border border-white/20 flex items-center justify-center relative overflow-hidden shadow-2xl">
             <NeboAvatar mood={mood} />
           </div>
         </motion.div>
-
-        {/* Fade Transition Effect */}
-        <div className="h-16 bg-gradient-to-b from-transparent to-slate-950/50 -mt-8 relative z-10" />
 
         {/* Chat Section */}
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.3 }}
-          className="flex-1 px-6 pb-6 overflow-hidden"
+          className="flex-1 px-6 pb-6 overflow-hidden -mt-8 md:-mt-10 pt-8 md:pt-10"
         >
           <div className="h-full max-w-4xl mx-auto">
             <ChatBox />

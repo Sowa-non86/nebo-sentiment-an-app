@@ -2,7 +2,6 @@ import React, { useState, useRef, useEffect } from 'react';
 import api from '../../api/axiosConfig';
 import { useTheme } from '../../context/ThemeContext';
 import { useAuth } from '../../context/AuthContext';
-import VoiceInput from './VoiceInput';
 
 // Typewriter effect for streaming AI replies
 const TypewriterText = ({ text, speed = 30 }) => {
@@ -37,13 +36,80 @@ const ChatBox = () => {
   const { currentUser } = useAuth();
   const bottomRef = useRef(null);
 
+  const audioRef = useRef(null);
+  const audioUrlRef = useRef(null);
+
+  const glassBorderClass =
+    currentTheme.glass
+      ?.split(' ')
+      ?.find((c) => typeof c === 'string' && c.startsWith('border-')) ||
+    'border-white/20';
+
+  const dispatchVoiceEvent = (type, detail = {}) => {
+    try {
+      window.dispatchEvent(new CustomEvent(type, { detail }));
+    } catch {
+      // no-op
+    }
+  };
+
+  const playUtauraVoice = async (text, mood) => {
+    try {
+      const res = await api.post(
+        '/voice',
+        { text, mood: mood || 'neutral' },
+        { responseType: 'blob' }
+      );
+
+      const blob = res.data;
+      if (!blob) return;
+
+      if (audioUrlRef.current) {
+        URL.revokeObjectURL(audioUrlRef.current);
+        audioUrlRef.current = null;
+      }
+
+      const url = URL.createObjectURL(blob);
+      audioUrlRef.current = url;
+
+      dispatchVoiceEvent('nebo:voice-start', { text, mood: mood || 'neutral' });
+
+      if (audioRef.current) {
+        audioRef.current.pause();
+        audioRef.current.src = url;
+        audioRef.current.currentTime = 0;
+
+        const onEnded = () => {
+          dispatchVoiceEvent('nebo:voice-end', { text, mood: mood || 'neutral' });
+          audioRef.current?.removeEventListener('ended', onEnded);
+          audioRef.current?.removeEventListener('pause', onEnded);
+        };
+
+        audioRef.current.addEventListener('ended', onEnded);
+        audioRef.current.addEventListener('pause', onEnded);
+
+        await audioRef.current.play();
+      } else {
+        const audio = new Audio(url);
+        const onEnded = () => {
+          dispatchVoiceEvent('nebo:voice-end', { text, mood: mood || 'neutral' });
+          audio.removeEventListener('ended', onEnded);
+          audio.removeEventListener('pause', onEnded);
+        };
+
+        audio.addEventListener('ended', onEnded);
+        audio.addEventListener('pause', onEnded);
+        await audio.play();
+      }
+    } catch (e) {
+      // If voice backend isn't running/configured, chat should still work.
+      dispatchVoiceEvent('nebo:voice-end', { text, mood: mood || 'neutral' });
+    }
+  };
+
   useEffect(() => {
     bottomRef.current?.scrollIntoView({ behavior: 'smooth' });
   }, [messages]);
-
-  const handleVoiceTranscript = (transcript) => {
-    setInput(transcript);
-  };
 
   const handleSend = async (e) => {
     e.preventDefault();
@@ -66,6 +132,9 @@ const ChatBox = () => {
       setTypingMessageId(aiId);
       setMessages((prev) => [...prev, aiMessage]);
       changeMood(mood);
+
+      // Speak Nebo's reply via UTAURA backend (no mic required)
+      await playUtauraVoice(aiText, mood);
     } catch (error) {
       setMessages((prev) => [...prev, { id: Date.now(), sender: 'ai', text: "I'm having trouble connecting. Let's try again in a moment." }]);
     } finally {
@@ -73,10 +142,22 @@ const ChatBox = () => {
     }
   };
 
+  useEffect(() => {
+    return () => {
+      if (audioRef.current) {
+        audioRef.current.pause();
+      }
+      if (audioUrlRef.current) {
+        URL.revokeObjectURL(audioUrlRef.current);
+        audioUrlRef.current = null;
+      }
+    };
+  }, []);
+
   return (
-    <div className={`flex flex-col h-full w-full rounded-3xl overflow-hidden shadow-xl border backdrop-blur-xl transition-all duration-1000 ${currentTheme.glass}`}>
+    <div className={`chat-box-container flex flex-col h-full w-full rounded-3xl overflow-hidden shadow-2xl border ${glassBorderClass} transition-all duration-1000`}>
       {/* Header */}
-      <div className={`p-4 border-b ${currentTheme.glass.split(' ')[1]} flex items-center justify-between`}>
+      <div className={`p-4 border-b ${glassBorderClass} flex items-center justify-between`}>
         <span className={`text-sm font-bold uppercase tracking-wider opacity-60 ${currentTheme.text}`}>Session Active</span>
         <div className="flex gap-1">
           <span className="w-2 h-2 rounded-full bg-green-400 animate-pulse"></span>
@@ -90,7 +171,7 @@ const ChatBox = () => {
             <div className={`max-w-[85%] p-4 rounded-2xl shadow-sm text-sm leading-relaxed ${
               msg.sender === 'user'
                 ? `${currentTheme.accent} text-white rounded-br-none`
-                : 'bg-white/80 text-gray-800 rounded-bl-none border border-white/50'
+                : 'backdrop-blur-xl bg-white/10 text-white rounded-bl-none border border-white/20'
             }`}>
               {msg.sender === 'ai' && msg.id === typingMessageId ? (
                 <TypewriterText text={msg.text} speed={30} />
@@ -113,9 +194,8 @@ const ChatBox = () => {
       </div>
 
       {/* Input */}
-      <form onSubmit={handleSend} className={`p-4 border-t ${currentTheme.glass.split(' ')[1]}`}>
+      <form onSubmit={handleSend} className={`p-4 border-t ${glassBorderClass}`}>
         <div className="relative flex items-center gap-2">
-          <VoiceInput onTranscript={handleVoiceTranscript} />
           <input
             type="text"
             value={input}
@@ -132,6 +212,8 @@ const ChatBox = () => {
           </button>
         </div>
       </form>
+
+      <audio ref={audioRef} className="hidden" />
     </div>
   );
 };

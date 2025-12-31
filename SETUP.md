@@ -53,7 +53,9 @@ nebo-mental-health-companion/
 - npm or yarn
 - Python 3.8+ (for backend and voice model)
 - Firebase account (already configured)
-- ElevenLabs API key (for voice synthesis)
+- Google Cloud project with Vertex AI API enabled (for Gemini)
+- Billing enabled on the Google Cloud project (required for Vertex AI requests)
+- ElevenLabs API key (optional, for voice synthesis)
 
 ## Installation
 
@@ -90,8 +92,10 @@ source venv/bin/activate
 # Install Python dependencies
 pip install -r requirements.txt
 
-# Create a .env file with your configuration
-echo "FLASK_ENV=development" > .env
+# Create backend/.env from the example (DO NOT COMMIT your real .env)
+# 1) Copy backend/.env.example -> backend/.env
+# 2) Fill in GOOGLE_CLOUD_PROJECT / VERTEX_LOCATION / VERTEX_GEMINI_MODEL
+# 3) Set GOOGLE_APPLICATION_CREDENTIALS to your service account JSON path
 
 # Run the backend server
 python app.py

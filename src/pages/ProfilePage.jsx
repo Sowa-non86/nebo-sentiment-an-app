@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { motion } from 'framer-motion';
 import { useAuth } from '../context/AuthContext';
+import { useNavigate } from 'react-router-dom';
 import { db } from '../firebase';
 import { doc, getDoc } from 'firebase/firestore';
 import { Share2, Download, LogOut, Copy, Check } from 'lucide-react';
@@ -10,6 +11,7 @@ import solarSoulBadge from '../images/solarsoul.jpg';
 import velvetAnchorBadge from '../images/velvetanchor.jpg';
 
 const ProfilePage = () => {
+  const navigate = useNavigate();
   const { currentUser, signOut } = useAuth();
   const [userData, setUserData] = useState(null);
   const [copied, setCopied] = useState(false);
@@ -234,6 +236,15 @@ const ProfilePage = () => {
                   <p className="text-2xl text-white/80 font-semibold mb-2">
                     {userData.badge_description || 'Your unique personality badge'}
                   </p>
+
+                  <motion.button
+                    whileHover={{ scale: 1.03 }}
+                    whileTap={{ scale: 0.97 }}
+                    onClick={() => navigate('/badges')}
+                    className="mt-5 inline-flex items-center justify-center backdrop-blur-sm bg-white/10 hover:bg-white/20 border border-white/20 text-white px-6 py-3 rounded-xl transition-all font-semibold"
+                  >
+                    See other types of badges
+                  </motion.button>
 
                   {/* Share Quote */}
                   <motion.div

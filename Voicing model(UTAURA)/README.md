@@ -111,9 +111,9 @@ Utaura/
 
 ## 🔑 API Configuration
 
-Your API key is configured in `config/api_keys.txt`:
+Copy `config/api_keys.example.txt` to `config/api_keys.txt` and set your ElevenLabs API key:
 ```
-ELEVEN_API_KEY=sk_e7694cef9f21828e7dfcaa6009fd6d68f114aedf05975a8f
+ELEVEN_API_KEY=YOUR_ELEVENLABS_API_KEY
 ```
 
 **Enabled Endpoints:**

@@ -34,8 +34,10 @@ A comprehensive mental health companion application powered by AI, voice interac
 - Node.js v14+
 - Python 3.8+
 - npm or yarn
-- Firebase account (pre-configured)
-- ElevenLabs API key (for voice synthesis)
+- Google Cloud project with Vertex AI API enabled (for Gemini)
+- Billing enabled on the Google Cloud project (required for Vertex AI requests)
+- Service account JSON (for local dev) via `GOOGLE_APPLICATION_CREDENTIALS`
+- ElevenLabs API key (optional, for voice synthesis)
 
 ### Installation
 
@@ -111,7 +113,7 @@ Built-in Firebase authentication with:
 
 ### Backend Integration
 The app connects to a Flask backend for:
-- AI conversation processing
+- AI conversation processing (Gemini via Vertex AI)
 - Voice synthesis
 - Mood analysis
 - Journal storage
@@ -160,6 +162,9 @@ npm run build    # Production build
 ```bash
 cd backend
 pip install -r requirements.txt
+
+# Create backend/.env from backend/.env.example (DO NOT COMMIT)
+# Then start backend
 python app.py    # Start backend (port 5000)
 ```
 
@@ -178,6 +183,13 @@ Create `.env` in root directory:
 REACT_APP_API_URL=http://localhost:5000
 REACT_APP_FIREBASE_PROJECT_ID=nebo-120d3
 ```
+
+### Vertex AI (Gemini)
+The backend uses Gemini **via Vertex AI** for hackathon compliance.
+
+- Copy `backend/.env.example` → `backend/.env`
+- Set `GOOGLE_CLOUD_PROJECT`, `VERTEX_LOCATION`, `VERTEX_GEMINI_MODEL`, and `GOOGLE_APPLICATION_CREDENTIALS`
+- Note: Vertex AI requests require billing enabled on the project
 
 ### Firebase Config
 Located in `src/firebase.js`:

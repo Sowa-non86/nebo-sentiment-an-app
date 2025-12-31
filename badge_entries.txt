@@ -1,0 +1,51 @@
+NEBO BADGES — Answer Paths (based on current scoring in src/components/Onboarding/NeboOnboarding.jsx)
+
+How scoring works (only these questions currently affect badges):
+- Q1 (Friday night): SOLAR (+2) if you pick "recharge"; CHAOS (+1) if you pick "hour"; SAGE (+2) if you pick "DND"
+- Q2 (deadline): CHAOS (+2) if "panic"; VELVET (+1) if "grinding"; CHAOS (+1) if "pressure"
+- Q4 (movie genre): SOLAR (+2) if "Comedy"; VELVET (+1) if "Drama"; CHAOS (+2) if "Thriller"; SAGE (+2) if "Silent"
+- Q7 (bad day fix): SOLAR (+1) if "Vent"; CHAOS (+1) if "Doomscroll"; SAGE (+2) if "Sad music"; VELVET (+1) if "distraction"
+- Q9 (friend you need): SOLAR (+2) if "Hype"; VELVET (+2) if "Realist"; SAGE (+1) if "Listener"
+
+Important:
+- If multiple badges tie on score, the app uses a deterministic tie-breaker based on your full answer set.
+
+──────────────────────────────────────────────────────────────────────────────
+SOLAR SOUL (pure positive energy)
+Goal: pick "recharge" + "Comedy" + "Vent" + "Hype".
+Recommended sequence:
+- Q1: I'm there! Time to recharge.
+- Q2: Stressed but grinding. (doesn’t hurt Solar much)
+- Q4: Feel-good Comedy
+- Q7: Vent to a friend.
+- Q9: The Hype Man
+
+──────────────────────────────────────────────────────────────────────────────
+MIDNIGHT SAGE (quiet, reflective)
+Goal: pick "DND" + "Silent" + "Sad music" + "Listener".
+Recommended sequence:
+- Q1: Phone on DND. Me-time.
+- Q2: Stressed but grinding. (neutral for Sage)
+- Q4: Silent Film (Numb)
+- Q7: Sad music.
+- Q9: The Listener
+
+──────────────────────────────────────────────────────────────────────────────
+VELVET ANCHOR (steady, grounding)
+Goal: pick "grinding" + "Drama" + "distraction" + "Realist".
+Recommended sequence:
+- Q1: I'll go for an hour, then dip. (adds a small Chaos point but Velvet still wins)
+- Q2: Stressed but grinding.
+- Q4: Slow-burn Drama
+- Q7: Gaming/Work distraction.
+- Q9: The Realist
+
+──────────────────────────────────────────────────────────────────────────────
+CHAOS PILOT (chaotic, intense energy)
+Goal: pick "hour" + "panic" + "Thriller" + "Doomscroll".
+Recommended sequence:
+- Q1: I'll go for an hour, then dip.
+- Q2: Total panic mode.
+- Q4: Chaotic Thriller
+- Q7: Doomscroll TikTok.
+- Q9: The Listener (any option works; Listener is the smallest boost to other badges)

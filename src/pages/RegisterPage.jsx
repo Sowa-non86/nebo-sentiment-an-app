@@ -65,7 +65,7 @@ const RegisterPage = () => {
           <h1 className="text-3xl font-bold text-center text-white mb-2">
             Join Nebo
           </h1>
-          <p className="text-center text-white/70 text-sm mb-8">
+          <p className="text-center text-white/80 text-sm mb-8">
             Start your mental health journey
           </p>
 
@@ -73,7 +73,7 @@ const RegisterPage = () => {
           <form onSubmit={handleSubmit} className="space-y-4">
             {/* Email */}
             <div className="space-y-2">
-              <label className="text-xs font-bold text-white/60 uppercase tracking-wide">Email</label>
+              <label className="text-xs font-bold text-white/75 uppercase tracking-wide">Email</label>
               <motion.input
                 whileFocus={{ scale: 1.02 }}
                 type="email"
@@ -86,7 +86,7 @@ const RegisterPage = () => {
 
             {/* Password */}
             <div className="space-y-2">
-              <label className="text-xs font-bold text-white/60 uppercase tracking-wide">Password</label>
+              <label className="text-xs font-bold text-white/75 uppercase tracking-wide">Password</label>
               <motion.input
                 whileFocus={{ scale: 1.02 }}
                 type="password"
@@ -99,7 +99,7 @@ const RegisterPage = () => {
 
             {/* Confirm Password */}
             <div className="space-y-2">
-              <label className="text-xs font-bold text-white/60 uppercase tracking-wide">Confirm Password</label>
+              <label className="text-xs font-bold text-white/75 uppercase tracking-wide">Confirm Password</label>
               <motion.input
                 whileFocus={{ scale: 1.02 }}
                 type="password"
@@ -125,7 +125,7 @@ const RegisterPage = () => {
 
           {/* Login Link */}
           <div className="mt-6 text-center">
-            <p className="text-white/70 text-sm">
+            <p className="text-white/80 text-sm">
               Already have an account?{' '}
               <Link to="/login" className="font-bold text-rose-300 hover:text-pink-300 transition-colors">
                 Log In

@@ -20,7 +20,7 @@ Perfect for testing the interface and UI without setting up the backend.
 
 ```bash
 # 1. Navigate to project
-cd e:\PROGRAMMING\JAVA\React_js_Prog\nebo-mental-health-companion
+cd nebo-mental-health-companion
 
 # 2. Start the app
 npm start
@@ -36,14 +36,14 @@ For complete functionality including voice interaction.
 
 ### Terminal 1: Frontend
 ```bash
-cd e:\PROGRAMMING\JAVA\React_js_Prog\nebo-mental-health-companion
+cd nebo-mental-health-companion
 npm start
 ```
 Runs on: `http://localhost:3000`
 
 ### Terminal 2: Backend API
 ```bash
-cd e:\PROGRAMMING\JAVA\React_js_Prog\nebo-mental-health-companion\backend
+cd backend
 
 # Create virtual environment
 python -m venv venv
@@ -54,6 +54,9 @@ venv\Scripts\activate
 # Install dependencies
 pip install -r requirements.txt
 
+# Create backend/.env from backend/.env.example and fill it in
+# Note: Vertex AI requests require billing enabled on your GCP project.
+
 # Start the server
 python app.py
 ```
@@ -61,7 +64,7 @@ Runs on: `http://localhost:5000`
 
 ### Terminal 3: Voice Model (Optional)
 ```bash
-cd "e:\PROGRAMMING\JAVA\React_js_Prog\nebo-mental-health-companion\Voicing model(UTAURA)"
+cd "Voicing model(UTAURA)"
 
 # Create virtual environment
 python -m venv venv

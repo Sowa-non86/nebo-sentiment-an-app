@@ -26,9 +26,21 @@ yarn-error.log*
 backend/serviceAccountKey.json
 .env
 .env.*
+!.env.example
+!backend/.env.example
+
+# GCP/Firebase service-account keys (never commit)
+backend/*.json
+
+# Voice model API keys (never commit)
+Voicing model(UTAURA)/config/api_keys.txt
+Voicing model(UTAURA)/config/api_keys.*
 
 # runtime / generated
 backend/audio_outputs/
+
+# external prototypes / nested repos
+external/
 
 # python
 **/__pycache__/

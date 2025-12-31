@@ -10,6 +10,7 @@ import 'react-toastify/dist/ReactToastify.css';
 import DashboardPage from './pages/DashboardPage';
 import JournalPage from './pages/JournalPage';
 import ProfilePage from './pages/ProfilePage';
+import BadgesPage from './pages/BadgesPage';
 import LoginPage from './pages/LoginPage';
 import RegisterPage from './pages/RegisterPage';
 import NeboOnboarding from './components/Onboarding/NeboOnboarding';
@@ -62,6 +63,11 @@ function AppContent() {
           <Route path="/profile" element={
             <PrivateRoute>
               <ProfilePage />
+            </PrivateRoute>
+          } />
+          <Route path="/badges" element={
+            <PrivateRoute>
+              <BadgesPage />
             </PrivateRoute>
           } />
         </Routes>

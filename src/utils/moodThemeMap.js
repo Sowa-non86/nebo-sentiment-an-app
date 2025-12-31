@@ -1,32 +1,30 @@
 export const moodThemes = {
   neutral: {
-    // Crisp Blue-Grey Gradient
-    bg: "bg-gradient-to-br from-slate-100 to-slate-300",
-    text: "text-slate-900", // Dark text for readability
-    subtext: "text-slate-600",
+    // Dark-friendly defaults (works with Iridescence + veil)
+    bg: "bg-transparent",
+    text: "text-white",
+    subtext: "text-white/70",
     accent: "bg-indigo-600 text-white",
-    glass: "bg-white/70 border-white/50 shadow-lg backdrop-blur-xl", // Higher opacity (70%)
-    input: "bg-white border-slate-300 text-slate-800",
+    glass: "bg-white/10 border-white/20 shadow-xl backdrop-blur-xl",
+    input: "bg-white/10 border-white/20 text-white placeholder-white/40",
     animation: "animate-none"
   },
   happy: {
-    // Warm Sunset (Orange/Yellow)
-    bg: "bg-gradient-to-br from-orange-200 via-amber-100 to-yellow-200",
-    text: "text-orange-950",
-    subtext: "text-orange-800",
+    bg: "bg-transparent",
+    text: "text-white",
+    subtext: "text-white/70",
     accent: "bg-orange-600 text-white",
-    glass: "bg-white/60 border-orange-200 shadow-orange-500/20 backdrop-blur-xl",
-    input: "bg-white/80 border-orange-300 text-orange-900",
+    glass: "bg-white/10 border-white/20 shadow-orange-500/15 backdrop-blur-xl",
+    input: "bg-white/10 border-white/20 text-white placeholder-white/40",
     animation: "animate-pulse-subtle"
   },
   sad: {
-    // Comforting Earth Tones (Stone/Grey)
-    bg: "bg-gradient-to-br from-stone-300 via-stone-400 to-stone-200",
-    text: "text-stone-900",
-    subtext: "text-stone-700",
+    bg: "bg-transparent",
+    text: "text-white",
+    subtext: "text-white/70",
     accent: "bg-stone-700 text-white",
-    glass: "bg-stone-50/80 border-stone-300 shadow-xl backdrop-blur-xl",
-    input: "bg-white/90 border-stone-400 text-stone-900",
+    glass: "bg-white/10 border-white/20 shadow-xl backdrop-blur-xl",
+    input: "bg-white/10 border-white/20 text-white placeholder-white/40",
     animation: "grayscale"
   },
   anxious: {

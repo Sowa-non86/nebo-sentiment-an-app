@@ -64,7 +64,7 @@ const NeboOnboarding = () => {
     { 
       id: 7, 
       q: "Bad day fix. What do you do?", 
-      options: ["Vent to a friend.", "Doomscroll TikTok.", "Sad music.", "Gaming/Work distraction."] 
+      options: ["Vent to a friend.", "Doomscroll Instagram.", "Sad music.", "Gaming/Work distraction."] 
     },
     { 
       id: 8, 
@@ -137,6 +137,9 @@ const NeboOnboarding = () => {
       }
     };
 
+    const norm = (v) => String(v || '').toLowerCase();
+    const has = (answer, needle) => norm(answer).includes(String(needle).toLowerCase());
+
     // Scoring logic based on answers
     const answer1 = userAnswers[1] || '';
     const answer2 = userAnswers[2] || '';
@@ -145,44 +148,42 @@ const NeboOnboarding = () => {
     const answer9 = userAnswers[9] || '';
 
     // Social patterns (Q1)
-    if (answer1.includes('recharge')) badges['SOLAR SOUL'].score += 2;
-    if (answer1.includes('hour')) badges['CHAOS PILOT'].score += 1;
-    if (answer1.includes('DND')) badges['MIDNIGHT SAGE'].score += 2;
+    if (has(answer1, 'recharge')) badges['SOLAR SOUL'].score += 2;
+    if (has(answer1, 'hour')) badges['CHAOS PILOT'].score += 1;
+    if (has(answer1, 'dnd')) badges['MIDNIGHT SAGE'].score += 2;
 
     // Stress response (Q2)
-    if (answer2.includes('panic')) badges['CHAOS PILOT'].score += 2;
-    if (answer2.includes('grinding')) badges['VELVET ANCHOR'].score += 1;
-    if (answer2.includes('pressure')) badges['CHAOS PILOT'].score += 1;
+    if (has(answer2, 'panic')) badges['CHAOS PILOT'].score += 2;
+    if (has(answer2, 'grinding')) badges['VELVET ANCHOR'].score += 1;
+    if (has(answer2, 'pressure')) badges['CHAOS PILOT'].score += 1;
 
     // Life genre (Q4)
-    if (answer4.includes('Comedy')) badges['SOLAR SOUL'].score += 2;
-    if (answer4.includes('Drama')) badges['VELVET ANCHOR'].score += 1;
-    if (answer4.includes('Thriller')) badges['CHAOS PILOT'].score += 2;
-    if (answer4.includes('Silent')) badges['MIDNIGHT SAGE'].score += 2;
+    if (has(answer4, 'comedy')) badges['SOLAR SOUL'].score += 2;
+    if (has(answer4, 'drama')) badges['VELVET ANCHOR'].score += 1;
+    if (has(answer4, 'thriller')) badges['CHAOS PILOT'].score += 2;
+    if (has(answer4, 'silent')) badges['MIDNIGHT SAGE'].score += 2;
 
     // Coping style (Q7)
-    if (answer7.includes('Vent')) badges['SOLAR SOUL'].score += 1;
-    if (answer7.includes('Doomscroll')) badges['CHAOS PILOT'].score += 1;
-    if (answer7.includes('Sad music')) badges['MIDNIGHT SAGE'].score += 2;
-    if (answer7.includes('distraction')) badges['VELVET ANCHOR'].score += 1;
+    if (has(answer7, 'vent')) badges['SOLAR SOUL'].score += 1;
+    if (has(answer7, 'doomscroll')) badges['CHAOS PILOT'].score += 1;
+    if (has(answer7, 'sad music')) badges['MIDNIGHT SAGE'].score += 2;
+    if (has(answer7, 'distraction')) badges['VELVET ANCHOR'].score += 1;
 
     // Friend need (Q9)
-    if (answer9.includes('Hype')) badges['SOLAR SOUL'].score += 2;
-    if (answer9.includes('Realist')) badges['VELVET ANCHOR'].score += 2;
-    if (answer9.includes('Listener')) badges['MIDNIGHT SAGE'].score += 1;
+    if (has(answer9, 'hype')) badges['SOLAR SOUL'].score += 2;
+    if (has(answer9, 'realist')) badges['VELVET ANCHOR'].score += 2;
+    if (has(answer9, 'listener')) badges['MIDNIGHT SAGE'].score += 1;
 
-    // Find highest score
-    let highestBadge = 'CHAOS PILOT';
-    let highestScore = badges['CHAOS PILOT'].score;
+    // Find highest score (deterministic tie-breaker so it isn't always CHAOS PILOT)
+    const entries = Object.values(badges);
+    const highestScore = Math.max(...entries.map((b) => b.score));
+    const tied = entries.filter((b) => b.score === highestScore);
+    if (tied.length === 1) return tied[0];
 
-    Object.keys(badges).forEach(badgeName => {
-      if (badges[badgeName].score > highestScore) {
-        highestScore = badges[badgeName].score;
-        highestBadge = badgeName;
-      }
-    });
-
-    return badges[highestBadge];
+    const seed = JSON.stringify(userAnswers || '')
+      .split('')
+      .reduce((acc, ch) => acc + ch.charCodeAt(0), 0);
+    return tied[seed % tied.length];
   };
 
   const IridescentBackdrop = () => (
@@ -264,11 +265,11 @@ const NeboOnboarding = () => {
             </div>
 
             {/* Text */}
-            <h1 className="text-3xl font-bold text-white text-center mb-2">
-              Just give us the honest <span className="bg-gradient-to-r from-orange-300 to-amber-300 bg-clip-text text-transparent">10 answers</span> so we can understand you on a personal level.
+            <h1 className="text-3xl font-bold text-white text-center mb-2 drop-shadow-sm">
+              Just give us <span className="bg-gradient-to-r from-orange-300 to-amber-300 bg-clip-text text-transparent">10 honest answers</span> so we can understand you on a personal level.
             </h1>
-            <p className="text-white/50 text-center text-sm mb-8">
-              (Your data is safe with us buddy, I won't snitch 🤫)
+            <p className="text-white/80 text-center text-sm mb-8 drop-shadow-sm">
+              (Your data stays private. I won't snitch.)
             </p>
 
             {/* CTA Button */}
@@ -306,7 +307,7 @@ const NeboOnboarding = () => {
             {/* Progress Bar */}
             <div className="mb-8">
               <div className="flex justify-between items-center mb-2">
-                <span className="text-white/70 text-sm font-medium">
+                <span className="text-white/80 text-sm font-medium drop-shadow-sm">
                   Question {questionIndex + 1} of {questions.length}
                 </span>
                 <span className="text-orange-300 text-sm font-medium">
@@ -332,7 +333,7 @@ const NeboOnboarding = () => {
                 exit={{ opacity: 0, x: direction > 0 ? -100 : 100 }}
                 transition={{ duration: 0.4, ease: 'easeInOut' }}
               >
-                <h2 className="text-2xl font-bold text-white mb-8">
+                <h2 className="text-2xl font-bold text-white mb-8 drop-shadow-sm">
                   {currentQuestion.q}
                 </h2>
 
@@ -344,7 +345,7 @@ const NeboOnboarding = () => {
                       whileHover={{ scale: 1.02, translateX: 4 }}
                       whileTap={{ scale: 0.98 }}
                       onClick={() => handleSelectAnswer(option)}
-                      className="w-full text-left p-4 bg-white/5 hover:bg-white/15 border border-white/10 hover:border-white/30 rounded-xl text-white transition-all group"
+                      className="w-full text-left p-4 bg-white/5 hover:bg-white/15 border border-white/10 hover:border-white/30 rounded-xl text-white transition-all group drop-shadow-sm"
                     >
                       <span className="flex items-center gap-3">
                         <span className="w-5 h-5 rounded-full border-2 border-white/30 group-hover:border-orange-400 group-hover:bg-orange-400/20 transition-all" />
@@ -424,7 +425,7 @@ const NeboOnboarding = () => {
                   initial={{ opacity: 0, y: -10 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: 0.2 }}
-                  className="text-white/50 text-xs uppercase tracking-wider text-center mb-4"
+                  className="text-white/75 text-xs uppercase tracking-wider text-center mb-4"
                 >
                   YOU ARE A
                 </motion.p>
@@ -474,7 +475,7 @@ const NeboOnboarding = () => {
                   initial={{ opacity: 0, y: 10 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: 0.8 }}
-                  className="text-white/80 text-center mb-6 leading-relaxed"
+                  className="text-white/90 text-center mb-6 leading-relaxed"
                 >
                   {calculatedBadge?.description || 'The world is burning, but you brought marshmallows. Efficient even when the vibe is messy.'}
                 </motion.p>
@@ -484,7 +485,7 @@ const NeboOnboarding = () => {
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
                   transition={{ delay: 1 }}
-                  className="text-white/40 text-sm text-center mb-8 italic"
+                  className="text-white/65 text-sm text-center mb-8 italic"
                 >
                   Psst. You can share this badge to socials from your Profile later. Be proud of it.
                 </motion.p>

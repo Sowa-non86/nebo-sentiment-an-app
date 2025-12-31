@@ -65,7 +65,7 @@ const LoginPage = () => {
           <h1 className="text-3xl font-bold text-center text-white mb-2">
             Welcome Back
           </h1>
-          <p className="text-center text-white/70 text-sm mb-8">
+          <p className="text-center text-white/80 text-sm mb-8">
             Enter your safe space
           </p>
 
@@ -73,7 +73,7 @@ const LoginPage = () => {
           <form onSubmit={handleSubmit} noValidate className="space-y-4">
             {/* Email */}
             <div className="space-y-2">
-              <label className="text-xs font-bold text-white/60 uppercase tracking-wide">Email</label>
+              <label className="text-xs font-bold text-white/75 uppercase tracking-wide">Email</label>
               <motion.input
                 whileFocus={{ scale: 1.02 }}
                 type="text"
@@ -86,7 +86,7 @@ const LoginPage = () => {
 
             {/* Password */}
             <div className="space-y-2">
-              <label className="text-xs font-bold text-white/60 uppercase tracking-wide">Password</label>
+              <label className="text-xs font-bold text-white/75 uppercase tracking-wide">Password</label>
               <motion.input
                 whileFocus={{ scale: 1.02 }}
                 type="password"
@@ -112,7 +112,7 @@ const LoginPage = () => {
 
           {/* Sign Up Link */}
           <div className="mt-6 text-center">
-            <p className="text-white/70 text-sm">
+            <p className="text-white/80 text-sm">
               Don't have an account?{' '}
               <Link to="/register" className="font-bold text-orange-300 hover:text-amber-300 transition-colors">
                 Sign Up
